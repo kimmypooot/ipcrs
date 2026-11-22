@@ -3,14 +3,14 @@ import { computed } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import MetricCard from '@/Components/Admin/MetricCard.vue';
-import Card from '@/Components/UI/Card.vue';
-import Icon from '@/Components/UI/Icon.vue';
-import Button from '@/Components/UI/Button.vue';
-import EmptyState from '@/Components/UI/EmptyState.vue';
-import ProgressBar from '@/Components/UI/ProgressBar.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
+import ProgressBar from '@cscro8/ui/Components/UI/ProgressBar.vue';
 import StackedBar from '@/Components/UI/StackedBar.vue';
 import DashboardBanner from '@/Components/Admin/DashboardBanner.vue';
-import UserAvatar from '@/Components/UI/UserAvatar.vue';
+import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
 import FormStatusBadge from '@/Components/Forms/FormStatusBadge.vue';
 import KindBadge from '@/Components/Forms/KindBadge.vue';
 import WorkflowStepper from '@/Components/Forms/WorkflowStepper.vue';
@@ -188,7 +188,7 @@ const typeChip = (type) => (type.includes('returned') ? 'bg-danger-bg text-dange
                 <!-- Team (unit heads) -->
                 <Card v-if="team" title="My team" icon="users">
                     <p class="mb-3 text-sm text-text-muted">{{ team.people }} {{ team.people === 1 ? 'person has' : 'people have' }} forms cascaded from yours.</p>
-                    <ProgressBar :value="team.completion" label="Plans approved" tone="success" class="mb-4" />
+                    <ProgressBar :value="team.completion" label="Plans approved" show-value tone="success" class="mb-4" />
                     <ul class="mb-4 space-y-1 text-sm">
                         <li class="flex justify-between"><span class="text-text-muted">Waiting for the employee to commit</span><span class="font-medium text-text">{{ team.awaiting_commit }}</span></li>
                         <li class="flex justify-between"><span class="text-text-muted">Committed, ready to submit</span><span class="font-medium text-text">{{ team.ready_to_submit }}</span></li>

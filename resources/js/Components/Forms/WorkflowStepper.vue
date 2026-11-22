@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import Icon from '@/Components/UI/Icon.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
 
 /**
  * Where a form is on its way: the steps of its kind, the ones done, the one it is at, and a returned

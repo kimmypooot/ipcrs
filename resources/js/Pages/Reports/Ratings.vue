@@ -2,14 +2,14 @@
 import { reactive } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
-import PageHeader from '@/Components/UI/PageHeader.vue';
-import Button from '@/Components/UI/Button.vue';
-import Card from '@/Components/UI/Card.vue';
-import Badge from '@/Components/UI/Badge.vue';
-import Alert from '@/Components/Feedback/Alert.vue';
-import EmptyState from '@/Components/UI/EmptyState.vue';
-import TextInput from '@/Components/Forms/TextInput.vue';
-import UserAvatar from '@/Components/UI/UserAvatar.vue';
+import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import Badge from '@cscro8/ui/Components/UI/Badge.vue';
+import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
+import TextInput from '@cscro8/ui/Components/Forms/TextInput.vue';
+import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
 
 /**
  * Summary List of Individual Performance Ratings (CSC MC No. 06, s. 2012, Annex E): each unit's own

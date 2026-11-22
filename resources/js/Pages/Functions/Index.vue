@@ -2,14 +2,14 @@
 import { ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
-import PageHeader from '@/Components/UI/PageHeader.vue';
-import Button from '@/Components/UI/Button.vue';
-import Card from '@/Components/UI/Card.vue';
-import Badge from '@/Components/UI/Badge.vue';
-import Modal from '@/Components/Feedback/Modal.vue';
-import TextInput from '@/Components/Forms/TextInput.vue';
-import Checkbox from '@/Components/Forms/Checkbox.vue';
-import { confirm } from '@/Composables/useDialog.js';
+import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import Badge from '@cscro8/ui/Components/UI/Badge.vue';
+import Modal from '@cscro8/ui/Components/Feedback/Modal.vue';
+import TextInput from '@cscro8/ui/Components/Forms/TextInput.vue';
+import Checkbox from '@cscro8/ui/Components/Forms/Checkbox.vue';
+import { confirm } from '@cscro8/ui/Composables/useDialog.js';
 
 defineProps({ functions: { type: Array, required: true } });
 

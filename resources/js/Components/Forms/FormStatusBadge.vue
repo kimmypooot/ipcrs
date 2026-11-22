@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import Badge from '@/Components/UI/Badge.vue';
+import Badge from '@cscro8/ui/Components/UI/Badge.vue';
 
 const props = defineProps({
     status: { type: String, required: true },

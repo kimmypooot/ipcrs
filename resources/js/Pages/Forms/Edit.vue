@@ -2,13 +2,13 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
-import PageHeader from '@/Components/UI/PageHeader.vue';
-import Button from '@/Components/UI/Button.vue';
-import ProgressBar from '@/Components/UI/ProgressBar.vue';
-import Card from '@/Components/UI/Card.vue';
-import Alert from '@/Components/Feedback/Alert.vue';
-import FormGroup from '@/Components/Forms/FormGroup.vue';
-import Textarea from '@/Components/Forms/Textarea.vue';
+import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import ProgressBar from '@cscro8/ui/Components/UI/ProgressBar.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
+import FormGroup from '@cscro8/ui/Components/Forms/FormGroup.vue';
+import Textarea from '@cscro8/ui/Components/Forms/Textarea.vue';
 import PersonPicker from '@/Components/Forms/PersonPicker.vue';
 import FormStatusBadge from '@/Components/Forms/FormStatusBadge.vue';
 import { columnsFor, editableIn, emptyRow, isTargetColumn, rowIsLocked } from '@/Utils/forms.js';
@@ -169,7 +169,7 @@ const inputClass = 'block w-full rounded-md border border-border-strong bg-surfa
                     {{ saving ? 'Saving…' : dirty ? 'Unsaved changes' : savedAt ? `Saved ${savedAt}` : 'No changes yet' }}
                 </span>
                 <div v-if="completeness.total" class="w-44">
-                    <ProgressBar :value="completeness.done" :max="completeness.total" :label="`Required: ${completeness.done} of ${completeness.total}`" :show-value="false" :tone="completeness.done === completeness.total ? 'success' : 'primary'" />
+                    <ProgressBar :value="completeness.done" :max="completeness.total" :label="`Required: ${completeness.done} of ${completeness.total}`" show-label :tone="completeness.done === completeness.total ? 'success' : 'primary'" />
                 </div>
                 <div class="ml-auto flex flex-wrap items-center gap-2">
                     <Button variant="outline" :href="`/forms/${form.id}`">Back</Button>

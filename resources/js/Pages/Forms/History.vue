@@ -1,10 +1,10 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
-import PageHeader from '@/Components/UI/PageHeader.vue';
-import Button from '@/Components/UI/Button.vue';
-import Card from '@/Components/UI/Card.vue';
-import EmptyState from '@/Components/UI/EmptyState.vue';
+import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
 import FormStatusBadge from '@/Components/Forms/FormStatusBadge.vue';
 import FormTable from '@/Components/Forms/FormTable.vue';
 import { formatWhen } from '@/Utils/datetime.js';

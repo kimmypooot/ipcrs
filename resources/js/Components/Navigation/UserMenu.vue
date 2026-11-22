@@ -1,9 +1,9 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
-import Icon from '../UI/Icon.vue';
-import UserAvatar from '../UI/UserAvatar.vue';
-import ConfirmDialog from '../Feedback/ConfirmDialog.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
+import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
+import ConfirmDialog from '@cscro8/ui/Components/Feedback/ConfirmDialog.vue';
 import { firstName, useSplash } from '../../Composables/useSplash';
 
 /**

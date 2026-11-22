@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue';
-import UserAvatar from '@/Components/UI/UserAvatar.vue';
+import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
 import { getJson, postJson } from '@/Utils/http.js';
 
 /**

@@ -2,12 +2,12 @@
 import { computed } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
-import PageHeader from '@/Components/UI/PageHeader.vue';
-import Button from '@/Components/UI/Button.vue';
-import Card from '@/Components/UI/Card.vue';
-import Icon from '@/Components/UI/Icon.vue';
-import EmptyState from '@/Components/UI/EmptyState.vue';
-import Pagination from '@/Components/UI/Pagination.vue';
+import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
+import Pagination from '@cscro8/ui/Components/UI/Pagination.vue';
 import FilterChips from '@/Components/Forms/FilterChips.vue';
 import { relativeTime } from '@/Utils/relative.js';
 

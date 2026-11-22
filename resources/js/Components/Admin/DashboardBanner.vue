@@ -1,9 +1,9 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { usePage } from '@inertiajs/vue3';
-import Icon from '../UI/Icon.vue';
-import OrbitCircles from '../UI/OrbitCircles.vue';
-import UserAvatar from '../UI/UserAvatar.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
+import OrbitCircles from '@cscro8/ui/Components/UI/OrbitCircles.vue';
+import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
 
 /**
  * The welcome banner atop a dashboard, as in the IMIS admin and HR

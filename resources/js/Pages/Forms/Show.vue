@@ -2,24 +2,24 @@
 import { computed, ref } from 'vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
-import PageHeader from '@/Components/UI/PageHeader.vue';
-import Button from '@/Components/UI/Button.vue';
-import Card from '@/Components/UI/Card.vue';
-import Icon from '@/Components/UI/Icon.vue';
-import ProgressBar from '@/Components/UI/ProgressBar.vue';
-import UserAvatar from '@/Components/UI/UserAvatar.vue';
-import Modal from '@/Components/Feedback/Modal.vue';
-import Alert from '@/Components/Feedback/Alert.vue';
-import Select from '@/Components/Forms/Select.vue';
-import TextInput from '@/Components/Forms/TextInput.vue';
-import Textarea from '@/Components/Forms/Textarea.vue';
-import FormGroup from '@/Components/Forms/FormGroup.vue';
+import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import Icon from '@cscro8/ui/Components/UI/Icon.vue';
+import ProgressBar from '@cscro8/ui/Components/UI/ProgressBar.vue';
+import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
+import Modal from '@cscro8/ui/Components/Feedback/Modal.vue';
+import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
+import Select from '@cscro8/ui/Components/Forms/Select.vue';
+import TextInput from '@cscro8/ui/Components/Forms/TextInput.vue';
+import Textarea from '@cscro8/ui/Components/Forms/Textarea.vue';
+import FormGroup from '@cscro8/ui/Components/Forms/FormGroup.vue';
 import FormStatusBadge from '@/Components/Forms/FormStatusBadge.vue';
 import FormTable from '@/Components/Forms/FormTable.vue';
 import KindBadge from '@/Components/Forms/KindBadge.vue';
 import WorkflowStepper from '@/Components/Forms/WorkflowStepper.vue';
 import ActivityTimeline from '@/Components/Forms/ActivityTimeline.vue';
-import { confirm } from '@/Composables/useDialog.js';
+import { confirm } from '@cscro8/ui/Composables/useDialog.js';
 import { formatLongDate } from '@/Utils/datetime.js';
 
 const props = defineProps({ form: { type: Object, required: true } });
@@ -196,14 +196,14 @@ const ratingTone = (average) => (average >= 4.5 ? 'success' : average >= 3.5 ? '
                         <p class="text-4xl font-semibold leading-none text-text">{{ form.rating.average }}</p>
                         <p class="text-right text-sm font-medium text-text">{{ form.rating.adjectival }}<span class="block text-xs font-normal text-text-muted">out of 5</span></p>
                     </div>
-                    <ProgressBar :value="form.rating.average" :max="5" :tone="ratingTone(form.rating.average)" :show-value="false" label="Final average rating" class="mb-5" />
+                    <ProgressBar :value="form.rating.average" :max="5" :tone="ratingTone(form.rating.average)" show-label label="Final average rating" class="mb-5" />
                     <ul class="space-y-3">
                         <li v-for="fn in form.rating.by_function.filter((x) => x.rows)" :key="fn.key">
                             <div class="mb-1 flex justify-between text-xs">
                                 <span class="text-text">{{ fn.name }}<span v-if="fn.weight !== null" class="text-text-muted"> · {{ Math.round(fn.weight * 100) }}%</span></span>
                                 <span class="font-medium text-text">{{ fn.average ?? '—' }}</span>
                             </div>
-                            <ProgressBar :value="fn.average ?? 0" :max="5" :tone="ratingTone(fn.average ?? 0)" :show-value="false" label="" />
+                            <ProgressBar :value="fn.average ?? 0" :max="5" :tone="ratingTone(fn.average ?? 0)" label="" />
                         </li>
                     </ul>
                 </Card>

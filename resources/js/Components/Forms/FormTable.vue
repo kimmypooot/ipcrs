@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import Button from '@/Components/UI/Button.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
 import { cellText, columnsFor, rowIsLocked } from '@/Utils/forms.js';
 
 /**

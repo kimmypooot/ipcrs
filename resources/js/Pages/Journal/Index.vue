@@ -2,19 +2,19 @@
 import { computed, reactive, ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
-import PageHeader from '@/Components/UI/PageHeader.vue';
-import Button from '@/Components/UI/Button.vue';
-import Card from '@/Components/UI/Card.vue';
-import Badge from '@/Components/UI/Badge.vue';
-import EmptyState from '@/Components/UI/EmptyState.vue';
-import Modal from '@/Components/Feedback/Modal.vue';
-import FormGroup from '@/Components/Forms/FormGroup.vue';
-import Select from '@/Components/Forms/Select.vue';
-import TextInput from '@/Components/Forms/TextInput.vue';
-import Textarea from '@/Components/Forms/Textarea.vue';
+import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
+import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Card from '@cscro8/ui/Components/UI/Card.vue';
+import Badge from '@cscro8/ui/Components/UI/Badge.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
+import Modal from '@cscro8/ui/Components/Feedback/Modal.vue';
+import FormGroup from '@cscro8/ui/Components/Forms/FormGroup.vue';
+import Select from '@cscro8/ui/Components/Forms/Select.vue';
+import TextInput from '@cscro8/ui/Components/Forms/TextInput.vue';
+import Textarea from '@cscro8/ui/Components/Forms/Textarea.vue';
 import PersonPicker from '@/Components/Forms/PersonPicker.vue';
 import FilterChips from '@/Components/Forms/FilterChips.vue';
-import { confirm } from '@/Composables/useDialog.js';
+import { confirm } from '@cscro8/ui/Composables/useDialog.js';
 import { formatLongDate } from '@/Utils/datetime.js';
 
 /**
