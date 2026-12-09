@@ -52,9 +52,9 @@ const nudge = computed(() => {
 
 const nudgeStyle = { warning: 'border-warning-border bg-warning-bg text-warning', danger: 'border-danger-border bg-danger-bg text-danger', info: 'border-info-border bg-info-bg text-info' };
 
-const statusColors = { draft: 'bg-slate-400', cascaded: 'bg-sky-500', for_approval: 'bg-amber-500', returned: 'bg-red-500', approved: 'bg-emerald-500', completed: 'bg-emerald-700' };
+const statusColors = { draft: 'bg-text-muted', cascaded: 'bg-csc-blue-light', for_approval: 'bg-warning', returned: 'bg-danger', approved: 'bg-success', completed: 'bg-success' };
 const statusLabels = { draft: 'Draft', cascaded: 'Cascaded', for_approval: 'For approval', returned: 'Returned', approved: 'Approved', completed: 'Completed' };
-const segments = (by) => Object.entries(by).map(([status, value]) => ({ label: statusLabels[status] ?? status, value, color: statusColors[status] ?? 'bg-slate-400' }));
+const segments = (by) => Object.entries(by).map(([status, value]) => ({ label: statusLabels[status] ?? status, value, color: statusColors[status] ?? 'bg-text-muted' }));
 
 const cards = computed(() =>
     [
@@ -200,7 +200,7 @@ const typeChip = (type) => (type.includes('returned') ? 'bg-danger-bg text-dange
                     <template v-if="Object.keys(team.accomplishments).length">
                         <p class="mb-1 text-xs font-medium uppercase tracking-wide text-text-muted">Accomplishments</p>
                         <StackedBar
-                            :segments="Object.entries(team.accomplishments).map(([s, value]) => ({ label: { draft: 'Not submitted', for_approval: 'For approval', returned: 'Returned', approved: 'Approved' }[s], value, color: { draft: 'bg-slate-400', for_approval: 'bg-amber-500', returned: 'bg-red-500', approved: 'bg-emerald-500' }[s] }))"
+                            :segments="Object.entries(team.accomplishments).map(([s, value]) => ({ label: { draft: 'Not submitted', for_approval: 'For approval', returned: 'Returned', approved: 'Approved' }[s], value, color: { draft: 'bg-text-muted', for_approval: 'bg-warning', returned: 'bg-danger', approved: 'bg-success' }[s] }))"
                         />
                     </template>
                 </Card>

@@ -4,6 +4,7 @@ import { Head, router, useForm } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
 import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Table from '@cscro8/ui/Components/UI/Table.vue';
 import Card from '@cscro8/ui/Components/UI/Card.vue';
 import Badge from '@cscro8/ui/Components/UI/Badge.vue';
 import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
@@ -62,35 +63,33 @@ const remove = async (standard) => {
 
             <EmptyState v-if="!standards.data.length" title="No standards found" icon="documentText" />
 
-            <div v-else class="overflow-x-auto">
-                <table class="min-w-full text-sm">
-                    <thead class="border-b border-border text-left text-xs uppercase tracking-wide text-text-muted">
+            <Table v-else>
+                    <thead>
                         <tr>
-                            <th class="py-2 pr-4 font-medium">Strategic objective</th>
-                            <th class="py-2 pr-4 font-medium">Indicator</th>
-                            <th class="py-2 pr-4 font-medium">Target</th>
-                            <th class="py-2 pr-4 font-medium">Status</th>
-                            <th class="py-2" />
+                            <th class="pr-4">Strategic objective</th>
+                            <th class="pr-4">Indicator</th>
+                            <th class="pr-4">Target</th>
+                            <th class="pr-4">Status</th>
+                            <th />
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-border">
+                    <tbody>
                         <tr v-for="s in standards.data" :key="s.id" class="align-top">
-                            <td class="py-2.5 pr-4 text-text">{{ s.strategic_objective }}</td>
-                            <td class="py-2.5 pr-4 text-text">{{ s.indicator }}</td>
-                            <td class="py-2.5 pr-4 text-text-muted">{{ s.target }}</td>
-                            <td class="py-2.5 pr-4">
+                            <td class="text-text">{{ s.strategic_objective }}</td>
+                            <td class="text-text">{{ s.indicator }}</td>
+                            <td class="text-text-muted">{{ s.target }}</td>
+                            <td>
                                 <button type="button" :aria-label="s.is_active ? 'Turn off' : 'Turn on'" @click="router.post(`/admin/standards/${s.id}/toggle`, {}, { preserveScroll: true })">
                                     <Badge :tone="s.is_active ? 'success' : 'neutral'">{{ s.is_active ? 'Active' : 'Off' }}</Badge>
                                 </button>
                             </td>
-                            <td class="whitespace-nowrap py-2.5 text-right">
+                            <td class="whitespace-nowrap text-right">
                                 <Button size="sm" variant="outline" @click="open(s)">Edit</Button>
                                 <Button size="sm" variant="ghost" @click="remove(s)">Delete</Button>
                             </td>
                         </tr>
                     </tbody>
-                </table>
-            </div>
+                </Table>
 
             <Pagination :prev-url="standards.prev_page_url" :next-url="standards.next_page_url" :current-page="standards.current_page" :last-page="standards.last_page" />
         </Card>

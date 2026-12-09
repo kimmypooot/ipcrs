@@ -7,13 +7,14 @@ import Button from '@cscro8/ui/Components/UI/Button.vue';
 import Card from '@cscro8/ui/Components/UI/Card.vue';
 import Badge from '@cscro8/ui/Components/UI/Badge.vue';
 import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
+import ErrorSummary from '@cscro8/ui/Components/Feedback/ErrorSummary.vue';
 import Modal from '@cscro8/ui/Components/Feedback/Modal.vue';
 import FormGroup from '@cscro8/ui/Components/Forms/FormGroup.vue';
 import Select from '@cscro8/ui/Components/Forms/Select.vue';
 import TextInput from '@cscro8/ui/Components/Forms/TextInput.vue';
 import Textarea from '@cscro8/ui/Components/Forms/Textarea.vue';
 import PersonPicker from '@/Components/Forms/PersonPicker.vue';
-import FilterChips from '@/Components/Forms/FilterChips.vue';
+import FilterButtons from '@cscro8/ui/Components/UI/FilterButtons.vue';
 import { confirm } from '@cscro8/ui/Composables/useDialog.js';
 import { formatLongDate } from '@/Utils/datetime.js';
 
@@ -74,7 +75,7 @@ const mechanismText = (e) => (e.mechanism === 'other' ? e.mechanism_other : prop
                     <div class="w-28"><TextInput id="j-year" v-model="filter.year" label="Year" type="number" /></div>
                     <Button type="submit" variant="outline">Show</Button>
                 </form>
-                <FilterChips :model-value="quarter ? String(quarter) : ''" :options="quarters" label="Quarter" @update:model-value="(v) => show(v)" />
+                <FilterButtons variant="pills" :model-value="quarter ? String(quarter) : ''" :options="quarters" label="Quarter" @update:model-value="(v) => show(v)" />
             </div>
 
             <EmptyState v-if="!entries.length" title="No entries" description="Add what you did to monitor and coach your people this quarter." icon="clipboard">
@@ -106,6 +107,7 @@ const mechanismText = (e) => (e.mechanism === 'other' ? e.mechanism_other : prop
 
         <Modal :open="adding" title="Add a journal entry" @close="adding = false">
             <form class="space-y-4" @submit.prevent="submit">
+                <ErrorSummary :errors="form.errors" />
                 <div class="grid gap-4 sm:grid-cols-2">
                     <FormGroup id="j-activity" label="Activity" :error="form.errors.activity"><Select id="j-activity" v-model="form.activity" :options="options(activities)" /></FormGroup>
                     <FormGroup id="j-mech" label="How" :error="form.errors.mechanism"><Select id="j-mech" v-model="form.mechanism" :options="options(mechanisms)" /></FormGroup>

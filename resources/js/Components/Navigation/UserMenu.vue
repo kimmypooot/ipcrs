@@ -4,6 +4,7 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import Icon from '@cscro8/ui/Components/UI/Icon.vue';
 import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
 import ConfirmDialog from '@cscro8/ui/Components/Feedback/ConfirmDialog.vue';
+import { useTheme } from '../../Composables/useTheme';
 import { firstName, useSplash } from '../../Composables/useSplash';
 
 /**
@@ -18,6 +19,13 @@ const props = defineProps({
         /** { name, username, email, photo_url, role_label } */
     },
 });
+
+const { theme, setTheme } = useTheme();
+const themeOptions = [
+    { value: 'light', label: 'Light', icon: 'sun' },
+    { value: 'dark', label: 'Dark', icon: 'moon' },
+    { value: 'system', label: 'Auto', icon: 'desktop' },
+];
 
 const page = usePage();
 const { show: showSplash, hide: hideSplash } = useSplash();
@@ -109,6 +117,24 @@ const groupClass = 'border-b border-border py-1';
                 <p class="text-sm font-semibold break-words text-text">{{ user.name }}</p>
                 <p class="text-xs text-text-muted">IPCRS {{ user.role_label }}</p>
                 <p class="text-xs break-all text-text-muted">@{{ user.username }}<template v-if="user.email"> · {{ user.email }}</template></p>
+            </div>
+
+            <div class="border-b border-border px-3 py-2" role="group" aria-label="Appearance">
+                <p class="mb-1.5 text-xs font-semibold tracking-wide text-text-muted uppercase">Appearance</p>
+                <div class="grid grid-cols-3 gap-1 rounded-md bg-surface-muted p-1">
+                    <button
+                        v-for="option in themeOptions"
+                        :key="option.value"
+                        type="button"
+                        class="flex items-center justify-center gap-1 rounded px-2 py-1 text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                        :class="theme === option.value ? 'bg-surface text-link shadow-xs' : 'text-text-muted hover:text-text'"
+                        :aria-pressed="theme === option.value"
+                        @click="setTheme(option.value)"
+                    >
+                        <Icon :name="option.icon" size="sm" />
+                        {{ option.label }}
+                    </button>
+                </div>
             </div>
 
             <div role="group" aria-label="Elsewhere" :class="groupClass">

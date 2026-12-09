@@ -7,6 +7,8 @@ import Button from '@cscro8/ui/Components/UI/Button.vue';
 import Card from '@cscro8/ui/Components/UI/Card.vue';
 import Badge from '@cscro8/ui/Components/UI/Badge.vue';
 import Modal from '@cscro8/ui/Components/Feedback/Modal.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
+import ErrorSummary from '@cscro8/ui/Components/Feedback/ErrorSummary.vue';
 import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
 import FormGroup from '@cscro8/ui/Components/Forms/FormGroup.vue';
 import Select from '@cscro8/ui/Components/Forms/Select.vue';
@@ -143,7 +145,7 @@ const isGroup = (f) => f.data_type === 'field_group';
         </Card>
 
         <Card title="Columns" description="In the order they appear on the form.">
-            <p v-if="!template.fields.length" class="py-6 text-center text-sm text-text-muted">No columns yet. Add the first one.</p>
+            <EmptyState v-if="!template.fields.length" inline title="No columns yet." description="Add the first one." />
 
             <ul v-else class="divide-y divide-border">
                 <li v-for="(f, i) in template.fields" :key="f.field_key" class="py-3">
@@ -214,6 +216,7 @@ const isGroup = (f) => f.data_type === 'field_group';
 
         <Modal :open="!!editing" :title="`${editing?.index === null ? 'Add' : 'Edit'} ${editing?.header ? 'header field' : 'column'}`" size="lg" @close="editing = null">
             <form class="space-y-4" @submit.prevent="save">
+                <ErrorSummary :errors="field.errors" />
                 <div class="grid gap-4 sm:grid-cols-2">
                     <TextInput id="f-label" v-model="field.label" label="Label" required :error="field.errors.label" />
                     <TextInput id="f-key" v-model="field.field_key" label="Key" :disabled="editing?.index !== null" :error="field.errors.field_key" />

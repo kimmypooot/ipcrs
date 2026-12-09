@@ -4,6 +4,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
 import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Table from '@cscro8/ui/Components/UI/Table.vue';
 import Card from '@cscro8/ui/Components/UI/Card.vue';
 import Badge from '@cscro8/ui/Components/UI/Badge.vue';
 import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
@@ -63,41 +64,39 @@ const exceeding = () => props.summary.units.filter((u) => u.exceeds);
                     <Link :href="`/forms/${u.id}`" class="text-sm font-medium text-primary hover:underline">Open the {{ u.kind }}</Link>
                 </template>
 
-                <div class="overflow-x-auto rounded-md border border-border">
-                    <table class="min-w-full text-sm">
-                        <thead class="bg-surface-muted text-left text-xs uppercase tracking-wide text-text-muted">
+                <Table>
+                        <thead>
                             <tr>
-                                <th class="px-4 py-2 font-medium">Rating</th>
-                                <th class="px-4 py-2 text-right font-medium">Numerical</th>
-                                <th class="px-4 py-2 font-medium">Adjectival</th>
+                                <th>Rating</th>
+                                <th class="text-right">Numerical</th>
+                                <th>Adjectival</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-border">
+                        <tbody>
                             <tr class="bg-info-bg/40 font-medium">
-                                <td class="px-4 py-2 text-text">{{ u.name }} rating</td>
-                                <td class="px-4 py-2 text-right tabular-nums text-text">{{ figure(u.rating) }}</td>
-                                <td class="px-4 py-2 text-text">{{ u.adjectival ?? '—' }}</td>
+                                <td class="text-text">{{ u.name }} rating</td>
+                                <td class="text-right tabular-nums text-text">{{ figure(u.rating) }}</td>
+                                <td class="text-text">{{ u.adjectival ?? '—' }}</td>
                             </tr>
                             <tr v-for="e in u.employees" :key="e.id">
-                                <td class="px-4 py-2">
+                                <td>
                                     <Link :href="`/forms/${e.id}`" class="flex items-center gap-2 hover:underline">
                                         <UserAvatar :name="e.name" :photo-url="e.photo_url" size="sm" />
                                         <span class="text-text">{{ e.name }}</span>
                                         <span class="hidden text-xs text-text-muted sm:inline">{{ e.position }}</span>
                                     </Link>
                                 </td>
-                                <td class="px-4 py-2 text-right tabular-nums text-text">{{ figure(e.rating) }}</td>
-                                <td class="px-4 py-2 text-text">{{ e.adjectival ?? '—' }}</td>
+                                <td class="text-right tabular-nums text-text">{{ figure(e.rating) }}</td>
+                                <td class="text-text">{{ e.adjectival ?? '—' }}</td>
                             </tr>
-                            <tr v-if="!u.employees.length"><td colspan="3" class="px-4 py-4 text-center text-text-muted">No approved final ratings yet.</td></tr>
+                            <tr v-if="!u.employees.length"><td colspan="3"><EmptyState inline title="No approved final ratings yet." /></td></tr>
                             <tr class="bg-surface-muted font-medium">
-                                <td class="px-4 py-2 text-text">Average of {{ u.employees.length }} {{ u.employees.length === 1 ? 'employee' : 'employees' }}</td>
-                                <td class="px-4 py-2 text-right tabular-nums" :class="u.exceeds ? 'text-warning' : 'text-text'">{{ figure(u.average) }}</td>
-                                <td class="px-4 py-2 text-text">{{ u.average_adjectival ?? '—' }}</td>
+                                <td class="text-text">Average of {{ u.employees.length }} {{ u.employees.length === 1 ? 'employee' : 'employees' }}</td>
+                                <td class="text-right tabular-nums" :class="u.exceeds ? 'text-warning' : 'text-text'">{{ figure(u.average) }}</td>
+                                <td class="text-text">{{ u.average_adjectival ?? '—' }}</td>
                             </tr>
                         </tbody>
-                    </table>
-                </div>
+                    </Table>
             </Card>
 
             <Card title="Summary">

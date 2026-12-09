@@ -9,6 +9,7 @@ import Icon from '@cscro8/ui/Components/UI/Icon.vue';
 import ProgressBar from '@cscro8/ui/Components/UI/ProgressBar.vue';
 import UserAvatar from '@cscro8/ui/Components/UI/UserAvatar.vue';
 import Modal from '@cscro8/ui/Components/Feedback/Modal.vue';
+import ErrorSummary from '@cscro8/ui/Components/Feedback/ErrorSummary.vue';
 import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
 import Select from '@cscro8/ui/Components/Forms/Select.vue';
 import TextInput from '@cscro8/ui/Components/Forms/TextInput.vue';
@@ -248,6 +249,7 @@ const ratingTone = (average) => (average >= 4.5 ? 'success' : average >= 3.5 ? '
 
         <Modal :open="planning" title="Professional development plan" size="lg" @close="planning = false">
             <form class="space-y-4" @submit.prevent="savePlan">
+                <ErrorSummary :errors="plan.errors" />
                 <p class="text-sm text-text-muted">For an employee whose final rating is Unsatisfactory or Poor. Discuss it with them within one month of the end of the rating period, and monitor their progress.</p>
                 <FormGroup id="dp-aim" label="Aim" :error="plan.errors.aim"><Textarea id="dp-aim" v-model="plan.aim" :rows="2" :maxlength="2000" /></FormGroup>
                 <FormGroup id="dp-objective" label="Objective" :error="plan.errors.objective"><Textarea id="dp-objective" v-model="plan.objective" :rows="2" :maxlength="2000" /></FormGroup>

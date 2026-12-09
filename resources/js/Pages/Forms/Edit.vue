@@ -4,6 +4,8 @@ import { Head, router } from '@inertiajs/vue3';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import PageHeader from '@cscro8/ui/Components/UI/PageHeader.vue';
 import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Table from '@cscro8/ui/Components/UI/Table.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
 import ProgressBar from '@cscro8/ui/Components/UI/ProgressBar.vue';
 import Card from '@cscro8/ui/Components/UI/Card.vue';
 import Alert from '@cscro8/ui/Components/Feedback/Alert.vue';
@@ -11,6 +13,7 @@ import FormGroup from '@cscro8/ui/Components/Forms/FormGroup.vue';
 import Textarea from '@cscro8/ui/Components/Forms/Textarea.vue';
 import PersonPicker from '@/Components/Forms/PersonPicker.vue';
 import FormStatusBadge from '@/Components/Forms/FormStatusBadge.vue';
+import { useUnsavedChanges } from '@cscro8/ui/Composables/useUnsavedChanges.js';
 import { columnsFor, editableIn, emptyRow, isTargetColumn, rowIsLocked } from '@/Utils/forms.js';
 
 /**
@@ -127,26 +130,14 @@ const onKeydown = (event) => {
         if (dirty.value && !saving.value) save();
     }
 };
-const warnOnUnload = (event) => {
-    if (dirty.value && !saving.value) event.preventDefault();
-};
-let removeBefore;
+useUnsavedChanges(() => dirty.value && !saving.value, { message: 'This form has changes that are not saved yet. If you leave now, they will be lost.' });
 
 onMounted(() => {
     window.addEventListener('keydown', onKeydown);
-    window.addEventListener('beforeunload', warnOnUnload);
-    // Leaving through the app's own links: the same warning.
-    removeBefore = router.on('before', (event) => {
-        if (dirty.value && !saving.value && event.detail.visit.method === 'get' && !window.confirm('You have unsaved changes. Leave without saving?')) {
-            event.preventDefault();
-        }
-    });
 });
 
 onBeforeUnmount(() => {
     window.removeEventListener('keydown', onKeydown);
-    window.removeEventListener('beforeunload', warnOnUnload);
-    removeBefore?.();
 });
 
 const saveAndSubmit = () => save(() => router.post(`/forms/${props.form.id}/submit`));
@@ -248,21 +239,20 @@ const inputClass = 'block w-full rounded-md border border-border-strong bg-surfa
             <Card v-for="fn in form.functions" :key="fn.key" :title="`${fn.name}${fn.weight === null ? '' : ` · ${Math.round(fn.weight * 100)}%`}`">
                 <template v-if="!accomplishmentOnly" #actions><Button size="sm" variant="outline" @click="addRow(fn.key)">Add row</Button></template>
 
-                <p v-if="!data[fn.key].length" class="py-4 text-center text-sm text-text-muted">No rows yet.</p>
+                <EmptyState v-if="!data[fn.key].length" inline title="No rows yet." />
 
-                <div v-else class="overflow-x-auto">
-                    <table class="min-w-full text-sm">
-                        <thead class="text-left text-xs uppercase tracking-wide text-text-muted">
+                <Table v-else>
+                        <thead>
                             <tr>
-                                <th class="px-2 py-2 font-medium">#</th>
+                                <th>#</th>
                                 <th v-for="col in columns" :key="col.field_key" class="min-w-40 px-2 py-2 font-medium">{{ col.label }}</th>
                                 <th v-if="cascades" class="min-w-48 px-2 py-2 font-medium">Assign to</th>
-                                <th class="px-2 py-2"><span class="sr-only">Remove</span></th>
+                                <th><span class="sr-only">Remove</span></th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-border">
+                        <tbody>
                             <tr v-for="(row, i) in data[fn.key]" :key="i" class="align-top">
-                                <td class="px-2 py-2 text-text-muted">{{ i + 1 }}</td>
+                                <td class="text-text-muted">{{ i + 1 }}</td>
 
                                 <td v-for="col in columns" :key="col.field_key" class="px-2 py-2">
                                     <div v-if="col.data_type === 'field_group'" class="grid grid-cols-2 gap-1">
@@ -322,14 +312,13 @@ const inputClass = 'block w-full rounded-md border border-border-strong bg-surfa
                                     <PersonPicker :id="`assign-${fn.key}-${i}`" placeholder="Add person" @pick="assign(row, $event)" />
                                 </td>
 
-                                <td class="px-2 py-2 text-right">
+                                <td class="text-right">
                                     <button v-if="!rowIsLocked(row) && !accomplishmentOnly" type="button" class="text-xs font-medium text-danger hover:underline" @click="removeRow(fn.key, i)">Remove</button>
                                     <span v-else-if="rowIsLocked(row)" class="text-xs text-text-muted">Cascaded</span>
                                 </td>
                             </tr>
                         </tbody>
-                    </table>
-                </div>
+                    </Table>
             </Card>
 
             <Card title="Comments and recommendations">

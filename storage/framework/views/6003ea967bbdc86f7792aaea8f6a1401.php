@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#2A338F">
 
+    
+    <script nonce="<?php echo e(Vite::cspNonce()); ?>">
+        (function () {
+            try {
+                var t = localStorage.getItem('ipcrs-theme');
+                var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
+
     <title inertia><?php echo e(config('app.name', 'IPCRS')); ?></title>
     <meta name="description" content="Individual Performance Commitment and Review System for the Civil Service Commission Regional Office VIII.">
 

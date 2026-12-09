@@ -8,7 +8,7 @@ import Card from '@cscro8/ui/Components/UI/Card.vue';
 import Icon from '@cscro8/ui/Components/UI/Icon.vue';
 import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
 import Pagination from '@cscro8/ui/Components/UI/Pagination.vue';
-import FilterChips from '@/Components/Forms/FilterChips.vue';
+import FilterButtons from '@cscro8/ui/Components/UI/FilterButtons.vue';
 import { relativeTime } from '@/Utils/relative.js';
 
 const props = defineProps({
@@ -74,7 +74,7 @@ const groups = computed(() => {
         </PageHeader>
 
         <Card>
-            <FilterChips :model-value="unreadOnly ? 'unread' : 'all'" :options="options" label="Show" class="mb-5" @update:model-value="show" />
+            <FilterButtons variant="pills" :model-value="unreadOnly ? 'unread' : 'all'" :options="options" label="Show" class="mb-5" @update:model-value="show" />
 
             <EmptyState
                 v-if="!notifications.data.length"

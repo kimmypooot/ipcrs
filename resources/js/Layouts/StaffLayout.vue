@@ -1,9 +1,10 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import AppShell from '@cscro8/ui/Layouts/AppShell.vue';
 import Icon from '@cscro8/ui/Components/UI/Icon.vue';
 import UserMenu from '../Components/Navigation/UserMenu.vue';
+import { focusFirstErrorAfterInvalidSubmits } from '@cscro8/ui/Utils/focusFirstError.js';
 import { useAuthorization } from '../Composables/useAuthorization';
 
 /**
@@ -62,6 +63,10 @@ const isPermitted = (item) => {
 
     return Array.isArray(item.permission) ? canAny(item.permission) : can(item.permission);
 };
+
+let removeErrorFocus;
+onMounted(() => (removeErrorFocus = focusFirstErrorAfterInvalidSubmits()));
+onBeforeUnmount(() => removeErrorFocus?.());
 
 const unread = computed(() => page.props.badges?.notifications ?? 0);
 const nav = computed(() => ({ isPermitted, badges: page.props.badges ?? {}, storageKey: 'ipcrs.nav-open' }));

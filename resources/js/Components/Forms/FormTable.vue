@@ -1,6 +1,8 @@
 <script setup>
 import { computed, reactive } from 'vue';
 import Button from '@cscro8/ui/Components/UI/Button.vue';
+import Table from '@cscro8/ui/Components/UI/Table.vue';
+import EmptyState from '@cscro8/ui/Components/UI/EmptyState.vue';
 import { cellText, columnsFor, rowIsLocked } from '@/Utils/forms.js';
 
 /**
@@ -44,22 +46,19 @@ const setDraft = (section, i, value) => (drafts[`${section}.${i}`] = value);
         <section v-for="section in sections" :key="section.key">
             <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">{{ section.name }}{{ weight(section) }}</h3>
 
-            <p v-if="!section.rows.length" class="rounded-md border border-dashed border-border px-4 py-6 text-center text-sm text-text-muted">
-                No {{ section.name.toLowerCase() }} rows.
-            </p>
+            <EmptyState v-if="!section.rows.length" inline :title="`No ${section.name.toLowerCase()} rows.`" />
 
-            <div v-else class="overflow-x-auto rounded-md border border-border">
-                <table class="min-w-full text-sm">
-                    <thead class="bg-surface-muted text-left text-xs uppercase tracking-wide text-text-muted">
+            <Table v-else>
+                    <thead>
                         <tr>
-                            <th class="px-3 py-2 font-medium">#</th>
+                            <th>#</th>
                             <th v-for="col in columns" :key="col.field_key" class="px-3 py-2 font-medium">{{ col.label }}</th>
                             <th v-if="showNotes" class="min-w-56 px-3 py-2 font-medium">Reviewer's suggestion</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-border">
+                    <tbody>
                         <tr v-for="(row, i) in section.rows" :key="i" class="align-top">
-                            <td class="px-3 py-2 text-text-muted">{{ i + 1 }}</td>
+                            <td class="text-text-muted">{{ i + 1 }}</td>
                             <td v-for="col in columns" :key="col.field_key" class="whitespace-pre-line px-3 py-2 text-text">
                                 {{ cellText(col, row) }}
                                 <span v-if="col === columns[0] && rowIsLocked(row)" class="ml-1 text-xs text-text-muted" title="Cascaded from a higher form">(cascaded)</span>
@@ -88,8 +87,7 @@ const setDraft = (section, i, value) => (drafts[`${section}.${i}`] = value);
                             </td>
                         </tr>
                     </tbody>
-                </table>
-            </div>
+                </Table>
         </section>
     </div>
 </template>
